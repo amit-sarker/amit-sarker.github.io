@@ -526,3 +526,17 @@ body.t5 .tags .t-opt { color: var(--t-opt); background: var(--t-opt-bg); }
 .x-intro .x-areas { flex: 1; margin-bottom: 0; grid-auto-rows: 1fr; }
 main.k-main .x-about > .x-prev { grid-column: 1 / -1; margin: 0; }
 
+/* News, then Honors & Service, each across the full width */
+.x-two { grid-template-columns: 1fr !important; gap: 0 !important; }
+/* Honors & Service: group label on the left, items in two columns */
+.hz-table { display: grid; grid-template-columns: 1fr; gap: 14px; }
+.hz-g { display: grid; grid-template-columns: 130px minmax(0,1fr); gap: 12px; }
+.hz-g + .hz-g { border-top: 2px dashed var(--p-line); padding-top: 14px; }
+.hz-g .x-sub { margin: 4px 0 0; }
+.hz-g ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 28px; }
+.hz-g li { font-size: 14.5px; line-height: 1.45; }
+.hz-g b { display: block; font-weight: 600; color: var(--p-strong); }
+.hz-g small { display: block; color: var(--p-muted); font-size: 13.5px; }
+.hz-g .x-yr { display: block; font-family: var(--font-pixel); font-size: 7.5px; color: var(--p-date); margin-bottom: 4px; }
+@media (max-width: 900px) { .hz-g, .hz-g ul { grid-template-columns: 1fr; } }
+
