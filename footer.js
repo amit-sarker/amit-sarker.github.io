@@ -76,13 +76,15 @@
     fire: function (x) { props.push([0, function () { fire(x, B); }]); seats.push({ x: x - 11, yb: B, f: 1 }, { x: x + 5, yb: B, f: -1 }, { x: x + 13, yb: B, f: -1 }); }
   };
   function build() {
-    S = window.innerWidth < 700 ? 3 : 5;
+    S = window.innerWidth < 700 ? 3 : 4;
     W = Math.ceil(foot.clientWidth / S); H = Math.ceil(foot.clientHeight / S); B = H - 4;
     cv.width = W; cv.height = H; seed = 11; specks = []; tufts = []; props = []; seats = []; agents = []; napper = null;
     for (var i = 0; i < W * H / 22; i++) { var r = R(); specks.push([(R() * W) | 0, (R() * H) | 0, r < .7 ? C.grassL : r < .8 ? C.pink : r < .9 ? C.sand : C.cyan]); }
     for (var k = 0; k < W / 14; k++) tufts.push([(R() * W) | 0, 2 + ((R() * (H - 4)) | 0)]);
+    // groups sit to the left and right of the copyright box in the middle
     var order = W < 200 ? ['picnic', 'fire'] : ['tree', 'picnic', 'bench', 'fire'];
-    order.forEach(function (nm, i) { GROUPS[nm](Math.round(W * (i + .5) / order.length) - 8); });
+    var at = W < 200 ? [.08, .9] : [.08, .24, .7, .88];
+    order.forEach(function (nm, i) { GROUPS[nm](Math.round(W * at[i])); });
     // fill some seats, leave a few free so agents have somewhere to go
     var start = W < 200 ? [0, 1, 3, 4] : [1, 2, 3, 4, 5, 6];
     start.forEach(function (si, n) { seats[si].who = agents.length; agents.push({ p: P[(n + 1) % P.length], seat: si, x: seats[si].x, walking: false }); });
