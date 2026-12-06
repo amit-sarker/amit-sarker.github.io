@@ -263,7 +263,8 @@ section > h2::before, .profile-name::before { content: ""; display: block; width
 .interests { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 12px; }
 .interests li { --c: var(--t-trust); padding: 13px 18px; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--c); border-radius: 4px 12px 12px 4px; font-size: 15.5px; line-height: 1.6; box-shadow: var(--shadow); }
 .interests li:nth-child(2) { --c: var(--t-mas); }
-.interests li:nth-child(3) { --c: var(--t-safe); }
+.interests li:nth-child(3) { --c: var(--t-priv); }
+.interests li:nth-child(4) { --c: var(--t-safe); }
 .interests strong { color: var(--c); }
 .about .previously { color: var(--muted); font-size: 15.5px; }
 
