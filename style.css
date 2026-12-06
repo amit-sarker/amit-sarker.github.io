@@ -513,3 +513,9 @@ body.t5 .tags .t-opt { color: var(--t-opt); background: var(--t-opt-bg); }
   .x-h { font-size: 13px; }
   .x-legend { font-size: 12px; }
 }
+/* left column: profile card + CV button */
+.x-side { display: flex; flex-direction: column; gap: 14px; align-self: start; }
+.x-cvbtn { display: block; text-align: center; font-family: var(--font-pixel); font-size: 9px; padding: 13px 8px 12px; background: var(--p-panel); border: 1px solid var(--p-line); color: var(--p-text); }
+.x-cvbtn:hover { border-color: var(--p-hover); color: var(--p-hover); text-decoration: none; }
+@media (max-width: 900px) { .x-side { max-width: 320px; width: 100%; margin: 0 auto; } .x-side .x-profile { max-width: none; } }
+
