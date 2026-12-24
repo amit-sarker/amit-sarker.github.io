@@ -3,7 +3,7 @@
 // Hidden deceivers make promises and break them later; betrayed agents warn others, and once
 // enough agents distrust someone the town exposes them and a newcomer moves in. Party leaders
 // give speeches that can win listeners over, and once a day the town elects a mayor (crown),
-// forming a coalition when no party has a majority. At dusk everyone goes home.
+// forming a coalition when no party has a majority. At dusk everyone goes home, and a new day starts only once all are in.
 // A text box in the top-left corner narrates what happens and keeps the last few events (opened by hovering or tapping it), and a legend under the road
 // names the symbols and lights up each one as its event happens. Hovering or tapping an agent opens a card with its
 // party, reputation, and whom it trusts; a pinned card lets the visitor vouch for or warn about that agent.
@@ -60,7 +60,9 @@
   // ----------------------------------------------------------------- state
   var DAY = 3600;                       // one day = 60 seconds at 1x
   var S, W, H, yA, yB, cx, P, lanes, houses, trees, bushes, lamps, field, pond, stall, well, podium, box, ground;
-  var agents, nextId, tick, day, mayor, ruling, partner, rally, election, convs, effects, smoke, lastTrust = -1e9;
+  var NIGHT_HOLD = Math.round(DAY * .93); // the clock waits here, in full dark, until everyone is home
+  // tick counts every step; clock is the time of day, which can stand still at night
+  var agents, nextId, tick, clock, day, mayor, ruling, partner, rally, election, convs, effects, smoke, lastTrust = -1e9;
   var BASE_SPEED = .7, acc = 0;  // the town runs at 70% of the frame rate
   var hover = null, pinned = null, logLines = [], lastAct = -1e9;
   var paused = false, onScreen = true, speed = 1, frameNo = 0, tags = [], queue = [], shown = null, typed = 0, shownAt = -1e9;
@@ -340,8 +342,10 @@
   function sparkle(a) { effects.push({ type: 'spark', a: a, t0: tick, dur: 50 }); pulse('flags'); }
 
   // ----------------------------------------------------------- the story
-  function phase() { return (tick % DAY) / DAY; }
-  function crossed(p) { var a = ((tick - 1) % DAY) / DAY, b = (tick % DAY) / DAY; return a < p && b >= p; }
+  function phase() { return (clock % DAY) / DAY; }
+  function crossed(p) { var a = ((clock - 1) % DAY) / DAY, b = (clock % DAY) / DAY; return a < p && b >= p; }
+  function isNight() { var p = phase(); return p >= .78 && p < .965; }
+  function someoneOut() { return agents.some(function (a) { return !a.gone && !a.hidden && !a.leaving; }); }
   function timeName(p) { return p < .25 ? 'MORNING' : p < .5 ? 'NOON' : p < .74 ? 'AFTERNOON' : p < .84 ? 'EVENING' : 'NIGHT'; }
   function isDay() { var p = phase(); return p < .76 || p > .975; }
 
@@ -461,7 +465,8 @@
         go(d, { x: d.x < W / 2 ? -14 : W + 14, y: 0, kind: 'road', road: 'A' }, 'leave');
         d.arrivalAt = tick + 480;
       }
-      if (d.gone && d.arrivalAt && tick >= d.arrivalAt) { d.arrivalAt = 0; newcomer(); }
+      // newcomers wait for daylight
+      if (d.gone && d.arrivalAt && tick >= d.arrivalAt && isDay()) { d.arrivalAt = 0; newcomer(); }
     });
   }
 
@@ -622,11 +627,14 @@
   // ------------------------------------------------------------ main step
   function step() {
     tick++;
-    if (tick % DAY === 0) { day++; say('Day ' + day + ' begins.', 0); }
-    if (crossed(.78)) dusk();
-    if (crossed(.965)) dawn();
-    if (crossed(.11) || crossed(.6)) startRally();
-    if (crossed(.38)) startElection();
+    if (clock % DAY !== NIGHT_HOLD || !someoneOut()) {
+      clock++;
+      if (clock % DAY === 0) { day++; say('Day ' + day + ' begins.', 0); }
+      if (crossed(.78)) dusk();
+      if (crossed(.965)) dawn();
+      if (crossed(.11) || crossed(.6)) startRally();
+      if (crossed(.38)) startElection();
+    }
 
     agents.forEach(function (a) {
       if (a.gone) return;
@@ -641,6 +649,7 @@
         return;
       }
       if (a.state === 'walk') moveAgent(a);
+      else if (a.state === 'idle' && isNight() && !a.leaving) go(a, doorOf(a.home), 'home');
       else if (a.state === 'idle') { if (--a.wait <= 0 && isDay() && !election) wander(a); }
     });
     if (!isDay()) houses.forEach(function (h) { h.lit = h.occ.some(function (o) { return o.state === 'home' && !o.gone; }); });
@@ -939,7 +948,7 @@
   function reset() {
     tags.forEach(function (t) { t.el.remove(); }); tags = []; queue = []; shown = null; shownAt = -1e9;
     logLines = []; drawLog(); hover = pinned = null; card.hidden = true;
-    tick = Math.round(DAY * .05); day = 1; rally = null; election = null; convs = []; effects = []; smoke = [];
+    tick = clock = Math.round(DAY * .05); day = 1; rally = null; election = null; convs = []; effects = []; smoke = [];
     tallyEl.textContent = '';
     build(); populate();
     say('Welcome to Agent Town. ' + (mayor ? mayor.name + ' of the ' + PARTIES[ruling].name + ' party is mayor.' : ''), 2);
