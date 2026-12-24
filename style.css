@@ -528,6 +528,13 @@ body.t5 .tags .t-opt { color: var(--t-opt); background: var(--t-opt-bg); }
 /* Research Interests: four cards across the full width, with their labels above */
 #research .x-areas { margin: 0; }
 body.t5 #research .tags { margin: 0 0 14px; }
+/* copy button in the corner of an open BibTeX entry */
+.bib-box { position: relative; flex-basis: 100%; min-width: 0; margin-top: 4px; }
+.bib-box pre { margin: 0; }
+.bib-copy { position: absolute; top: 8px; right: 8px; display: flex; align-items: center; gap: 5px; font: inherit; font-size: 12.5px; font-weight: 600; line-height: 1.4; padding: 2px 10px; color: var(--p-text); background: var(--p-btn); border: 2px solid var(--p-btn-line); border-radius: 999px; cursor: pointer; }
+.bib-copy:hover { border-color: var(--p-hover); color: var(--p-hover); }
+.bib-copy svg { width: 14px; height: 14px; fill: currentColor; }
+@media (max-width: 600px) { .bib-box pre { padding-top: 44px; } }
 /* labels, badges and buttons are pills; the cards stay square */
 body.t5 .tags span, body.t5 .actions a, body.t5 .actions .bib, .x-tag, .k-more { border-radius: 999px; }
 
