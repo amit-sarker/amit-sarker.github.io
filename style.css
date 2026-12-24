@@ -438,12 +438,6 @@ body.t5 footer { border-color: var(--p-line); }
 .x-about { display: grid !important; grid-template-columns: 270px minmax(0,1fr) !important; gap: 36px !important; padding: 0 !important; }
 .x-profile { text-align: center; align-self: start; background: var(--p-panel) !important; border: 1px solid var(--p-line) !important; box-shadow: none !important; }
 .x-profile img { width: 100%; image-rendering: pixelated; border: 0; background: var(--p-img); display: block; }
-.x-profile h2 { font-family: var(--font-pixel); font-size: 16px; margin: 16px 0 6px; color: var(--p-gold); }
-.x-role { font-family: var(--font-pixel); font-size: 7.5px; color: var(--p-muted); margin: 0 0 14px; }
-.x-links { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-.k-link { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 6px 4px; font-size: 13.5px; font-weight: 700; color: var(--p-text); background: var(--p-btn); border: 2px solid var(--p-btn-line); }
-.k-link:hover { border-color: var(--p-hover); color: var(--p-hover); text-decoration: none; }
-.k-link svg { width: 14px; height: 14px; fill: currentColor; }
 .x-dialog { background: var(--p-panel) !important; border: 1px solid var(--p-line) !important; box-shadow: none !important; }
 .x-dialog p { margin: 0 0 10px; }
 .x-dialog p:last-child { margin: 0; }
@@ -513,20 +507,31 @@ body.t5 .tags .t-opt { color: var(--t-opt); background: var(--t-opt-bg); }
   .x-h { font-size: 13px; }
   .x-legend { font-size: 12px; }
 }
-/* left column: profile card + CV button */
+/* left column: profile card */
 .x-side { display: flex; flex-direction: column; gap: 14px; align-self: start; }
-.x-cvbtn { display: block; text-align: center; font-family: var(--font-pixel); font-size: 9px; padding: 13px 8px 12px; background: var(--p-panel); border: 1px solid var(--p-line); color: var(--p-text); }
-.x-cvbtn:hover { border-color: var(--p-hover); color: var(--p-hover); text-decoration: none; }
 @media (max-width: 900px) { .x-side { max-width: 320px; width: 100%; margin: 0 auto; } .x-side .x-profile { max-width: none; } }
-/* columns end together: CV button bottom lines up with the research-area tiles */
-.x-about { row-gap: 22px !important; }
-.x-side { align-self: stretch; }
+/* the photo card and the intro text end together */
+.x-side, .x-intro { align-self: stretch; }
 .x-side .x-profile { flex: 1; }
-.x-intro { display: flex; flex-direction: column; align-self: stretch; }
-.x-intro .x-areas { flex: 1; margin-bottom: 0; grid-auto-rows: 1fr; }
-main.k-main .x-about > .x-prev { grid-column: 1 / -1; margin: 0; }
+.x-intro { display: flex; flex-direction: column; }
+.x-intro .x-dialog { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.x-name { margin-bottom: 14px; }
+.x-name h2 { font-family: var(--font-pixel); font-size: 18px; margin: 0 0 8px; color: var(--p-gold); }
+.x-dialog .x-role { font-family: var(--font-pixel); font-size: 8px; color: var(--p-muted); margin: 0; }
+/* profile links: icons under the photo, names kept for screen readers and tooltips */
+.x-links { display: flex; justify-content: space-between; padding: 12px 0 0; }
+.k-link { position: relative; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; color: var(--p-soft); }
+.k-link:hover { color: var(--p-hover); }
+.k-link svg { width: 20px; height: 20px; fill: currentColor; }
+.k-link span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (min-width: 901px) { .x-dialog { padding: 20px 24px; } .x-about { grid-template-columns: 320px minmax(0,1fr) !important; } }
+/* Research Interests: four cards across the full width, with their labels above */
+#research .x-areas { margin: 0; }
+body.t5 #research .tags { margin: 0 0 14px; }
+/* labels, badges and buttons are pills; the cards stay square */
+body.t5 .tags span, body.t5 .actions a, body.t5 .actions .bib, .x-tag, .k-more { border-radius: 999px; }
 
-/* News, then Honors & Service, each across the full width */
+/* Research Interests, News, and Honors & Service each span the full width */
 .x-two { grid-template-columns: 1fr !important; gap: 0 !important; }
 /* Honors & Service: group label on the left, items in two columns */
 .hz-table { display: grid; grid-template-columns: 1fr; gap: 14px; }
